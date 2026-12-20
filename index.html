@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAMEZ SHOP — ร้านขายรหัสเกมและไอเทมเกม</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Kanit', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#FF7A00',
+              600: '#ea580c',
+              700: '#c2410c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Kanit', sans-serif; }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-brand-500 text-white text-xs sm:text-sm py-1.5 overflow-hidden select-none">
+    <div class="animate-marquee whitespace-nowrap gap-12">
+      <span>🔥 เริ่มต้นง่ายๆ ใน 3 ขั้นตอน: สมัครสมาชิก → เติมเงินอัตโนมัติ → ซื้อรหัสเกมรับของทันที!</span>
+      <span>⚡ พร้อมเพย์ QR และซองอั่งเปา TrueMoney เข้าไวตลอด 24 ชม.</span>
+      <span>🎁 สมัครสมาชิกใหม่วันนี้ รับฟรีทันที 50 เครดิต (สำหรับทดลองระบบ)</span>
+      <span>🔥 เริ่มต้นง่ายๆ ใน 3 ขั้นตอน: สมัครสมาชิก → เติมเงินอัตโนมัติ → ซื้อรหัสเกมรับของทันที!</span>
+      <span>⚡ พร้อมเพย์ QR และซองอั่งเปา TrueMoney เข้าไวตลอด 24 ชม.</span>
+      <span>🎁 สมัครสมาชิกใหม่วันนี้ รับฟรีทันที 50 เครดิต (สำหรับทดลองระบบ)</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-zinc-900/90 backdrop-blur border-b border-gray-200 dark:border-zinc-800">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+      <button onclick="switchPage('home')" class="flex items-center gap-2 font-bold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-xl bg-brand-500 text-white flex items-center justify-center shadow-sm">G</span>
+        <span>GAMEZ <span class="text-brand-500">SHOP</span></span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <div id="userBadge" class="hidden items-center gap-2 text-xs sm:text-sm bg-brand-50 dark:bg-zinc-800 px-3 py-1.5 rounded-full border border-brand-100 dark:border-zinc-700">
+          <span class="font-medium truncate max-w-[90px]" id="navUsername">user</span>
+          <span class="text-brand-500 font-semibold" id="navCredit">฿0</span>
+        </div>
+        <button id="loginBtn" onclick="openAuthModal('login')" class="text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-gray-300 dark:border-zinc-700 hover:bg-gray-100 dark:hover:bg-zinc-800 font-medium transition">
+          ลงชื่อเข้าใช้
+        </button>
+        <button onclick="toggleDrawer(true)" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800" aria-label="เมนู">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-6">
+
+    <!-- PAGE: HOME -->
+    <section id="page-home" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-brand-500 via-orange-500 to-amber-500 text-white p-6 shadow-md">
+        <div class="relative z-10 max-w-md space-y-2">
+          <span class="inline-block bg-white/20 backdrop-blur px-2.5 py-0.5 rounded-full text-xs font-medium">ร้านค้าอัตโนมัติ 24 ชม.</span>
+          <h1 class="text-2xl sm:text-3xl font-bold leading-tight">ศูนย์รวมรหัสเกม<br/>Free Fire / RoV / Roblox</h1>
+          <p class="text-sm text-white/90">ส่งไว ปลอดภัย ได้รับรหัสทันทีหลังชำระเงิน</p>
+          <div class="pt-2 flex gap-2">
+            <button onclick="switchPage('categories')" class="bg-white text-brand-600 font-semibold px-4 py-2 rounded-xl text-sm shadow hover:bg-orange-50 transition">เลือกซื้อสินค้า</button>
+            <button onclick="switchPage('topup')" class="bg-white/20 hover:bg-white/30 text-white font-medium px-4 py-2 rounded-xl text-sm backdrop-blur transition">เติมเงิน</button>
+          </div>
+        </div>
+        <div class="absolute -right-6 -bottom-6 text-[110px] opacity-15 select-none">🎮</div>
+      </div>
+
+      <!-- Promo Banners Grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="filterCategory('id')" class="text-left rounded-2xl p-4 bg-gradient-to-br from-orange-400 to-brand-600 text-white shadow-sm hover:opacity-95 transition">
+          <div class="text-2xl mb-1">🔥</div>
+          <div class="font-bold text-sm sm:text-base">ไอดีเกมสุดคุ้ม</div>
+          <div class="text-xs text-white/85">Free Fire • RoV • Valorant</div>
+        </button>
+        <button onclick="filterCategory('random')" class="text-left rounded-2xl p-4 bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm hover:opacity-95 transition">
+          <div class="text-2xl mb-1">🎲</div>
+          <div class="font-bold text-sm sm:text-base">กล่องสุ่มไอดี</div>
+          <div class="text-xs text-white/85">เริ่มต้นเพียง ฿29 ลุ้นแรร์</div>
+        </button>
+        <button onclick="switchPage('topup')" class="text-left rounded-2xl p-4 bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sm hover:opacity-95 transition">
+          <div class="text-2xl mb-1">💳</div>
+          <div class="font-bold text-sm sm:text-base">เติมเงินออโต้</div>
+          <div class="text-xs text-white/85">พร้อมเพย์ / อั่งเปา</div>
+        </button>
+        <button onclick="switchPage('contact')" class="text-left rounded-2xl p-4 bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-sm hover:opacity-95 transition">
+          <div class="text-2xl mb-1">💬</div>
+          <div class="font-bold text-sm sm:text-base">ติดต่อแอดมิน</div>
+          <div class="text-xs text-white/85">Discord & Facebook</div>
+        </button>
+      </div>
+
+      <!-- Statistics -->
+      <div class="bg-white dark:bg-zinc-900 rounded-2xl p-5 border border-gray-200 dark:border-zinc-800 shadow-sm">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-brand-500">📈</span>
+          <div>
+            <h2 class="font-bold text-base leading-none">สถิติผู้ใช้งาน</h2>
+            <p class="text-xs text-gray-500 dark:text-zinc-400">User Statistics</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-gray-50 dark:bg-zinc-800/70">
+            <div class="text-xs font-bold text-gray-500 dark:text-zinc-400">USER</div>
+            <div class="text-xl font-bold text-brand-500 mt-1" id="statUsers">17</div>
+            <div class="text-[11px] text-gray-500">ผู้ใช้งานทั้งหมด</div>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50 dark:bg-zinc-800/70">
+            <div class="text-xs font-bold text-gray-500 dark:text-zinc-400">PRODUCT</div>
+            <div class="text-xl font-bold text-brand-500 mt-1" id="statProducts">0</div>
+            <div class="text-[11px] text-gray-500">สินค้าทั้งหมด</div>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50 dark:bg-zinc-800/70">
+            <div class="text-xs font-bold text-gray-500 dark:text-zinc-400">STOCK</div>
+            <div class="text-xl font-bold text-brand-500 mt-1" id="statStock">0</div>
+            <div class="text-[11px] text-gray-500">สต๊อกทั้งหมด</div>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50 dark:bg-zinc-800/70">
+            <div class="text-xs font-bold text-gray-500 dark:text-zinc-400">SOLD</div>
+            <div class="text-xl font-bold text-brand-500 mt-1" id="statSold">2</div>
+            <div class="text-[11px] text-gray-500">ขายแล้วทั้งหมด</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Purchases -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2 font-bold text-base">
+          <span>🛍️</span>
+          <h2>สินค้าที่ซื้อล่าสุด</h2>
+        </div>
+        <div id="recentOrdersList" class="flex gap-3 overflow-x-auto pb-2"></div>
+      </div>
+
+      <!-- Recommended Categories -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-bold text-base">หมวดหมู่แนะนำ</h2>
+            <p class="text-xs text-gray-500 dark:text-zinc-400">Recommended Categories</p>
+          </div>
+          <button onclick="switchPage('categories')" class="text-xs font-medium px-3 py-1.5 rounded-full border border-gray-300 dark:border-zinc-700 hover:bg-gray-100 dark:hover:bg-zinc-800">
+            ดูทั้งหมด →
+          </button>
+        </div>
+        <div id="homeCategoriesList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- PAGE: CATEGORIES & PRODUCTS -->
+    <section id="page-categories" class="hidden space-y-5">
+      <div>
+        <h1 class="text-2xl font-bold">เลือกหมวดหมู่สินค้า</h1>
+        <p class="text-sm text-gray-500 dark:text-zinc-400">เลือกหมวดหมู่หรือค้นหาสินค้าที่ต้องการ</p>
+      </div>
+
+      <div class="relative">
+        <input id="searchInput" oninput="renderProducts()" type="text" placeholder="ค้นหาชื่อสินค้า เช่น ฟีฟาย, RoV, Roblox..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
+        <span class="absolute left-3.5 top-2.5 text-gray-400">🔍</span>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <button onclick="setCatFilter('all')" data-cat="all" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-brand-500 text-white whitespace-nowrap">ทั้งหมด</button>
+        <button onclick="setCatFilter('id')" data-cat="id" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 whitespace-nowrap">สินค้าไอดีเกม</button>
+        <button onclick="setCatFilter('random')" data-cat="random" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 whitespace-nowrap">สุ่มไอดีเกม</button>
+        <button onclick="setCatFilter('general')" data-cat="general" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 whitespace-nowrap">สินค้าทั่วไป</button>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- PAGE: TOP-UP -->
+    <section id="page-topup" class="hidden space-y-5">
+      <div class="text-center space-y-1">
+        <h1 class="text-2xl font-bold">เลือกช่องทาง <span class="text-brand-500">ชำระเงิน</span></h1>
+        <p class="text-sm text-gray-500 dark:text-zinc-400">
+          ยอดคงเหลือปัจจุบัน <span id="topupCredit" class="text-brand-500 font-bold">0</span> เครดิต — เลือกช่องทางที่สะดวกด้านล่าง
+        </p>
+      </div>
+
+      <div class="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-2xl p-4 text-sm text-red-700 dark:text-red-300">
+        <div class="font-bold">⚠️ Non-Refund Policy — ไม่มีนโยบายคืนเงิน</div>
+        <p class="text-xs mt-1 opacity-90">การเติมเงินไม่สามารถขอคืนเงินได้ในทุกกรณี กรุณาตรวจสอบข้อมูลให้รอบคอบก่อนทำรายการ</p>
+      </div>
+
+      <!-- PromptPay QR -->
+      <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-sm">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-2xl mb-1">📱</div>
+            <h2 class="font-bold text-lg">พร้อมเพย์ QR</h2>
+            <p class="text-xs text-gray-500 dark:text-zinc-400">สแกนจ่ายด้วยแอปธนาคาร ระบบเติมพ้อยให้ทันที (ขั้นต่ำ ฿20)</p>
+          </div>
+          <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">อัตโนมัติ</span>
+        </div>
+        <ul class="text-xs space-y-1.5 text-gray-600 dark:text-zinc-300">
+          <li>✅ ไม่ต้องแนบสลิป</li>
+          <li>✅ เครดิตเข้าอัตโนมัติหลังจ่าย</li>
+          <li>✅ รองรับทุกธนาคาร</li>
+        </ul>
+        <div class="flex gap-2">
+          <input id="qrAmount" type="number" min="20" value="100" class="w-28 px-3 py-2 rounded-xl border border-gray-300 dark:border-zinc-700 bg-transparent text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button onclick="simulateTopup('PromptPay')" class="flex-1 bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+            สร้าง QR พร้อมเพย์ →
+          </button>
+        </div>
+      </div>
+
+      <!-- TrueMoney Angpao -->
+      <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-sm">
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-2xl mb-1">🧧</div>
+            <h2 class="font-bold text-lg">ซองอั่งเปา TrueMoney</h2>
+            <p class="text-xs text-gray-500 dark:text-zinc-400">วางลิงก์ซองของขวัญทรูมันนี่วอลเล็ท (จำลองรับ ฿50)</p>
+          </div>
+          <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300">อัตโนมัติ</span>
+        </div>
+        <input id="angpaoLink" type="text" placeholder="https://gift.truemoney.com/campaign/?v=..." class="w-full px-3 py-2 rounded-xl border border-gray-300 dark:border-zinc-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <button onclick="simulateTopup('TrueMoney')" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          ยืนยันเติมเงินด้วยซองอั่งเปา →
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE: CONTACT -->
+    <section id="page-contact" class="hidden space-y-5">
+      <div class="text-center space-y-1">
+        <p class="text-xs font-bold tracking-widest text-brand-500 uppercase">GET IN TOUCH</p>
+        <h1 class="text-2xl font-bold">ติดต่อเรา</h1>
+        <p class="text-sm text-gray-500 dark:text-zinc-400">เลือกช่องทางที่คุณสะดวก ทีมงานพร้อมตอบกลับอย่างรวดเร็ว</p>
+      </div>
+
+      <div class="space-y-4">
+        <a href="https://discord.com" target="_blank" class="block bg-zinc-900 text-white rounded-2xl p-5 border border-zinc-800 hover:border-indigo-500 transition">
+          <div class="flex items-start justify-between">
+            <div class="w-11 h-11 rounded-xl bg-indigo-600 flex items-center justify-center text-xl">🎮</div>
+            <span class="text-zinc-400">↗</span>
+          </div>
+          <h2 class="font-bold text-lg mt-3">Discord</h2>
+          <p class="text-xs text-zinc-400">เข้าร่วมชุมชน พูดคุย & แจ้งปัญหา</p>
+          <div class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs">
+            <span class="text-zinc-300">discord.gg/gamezshop</span>
+            <span class="text-blue-400">● ออนไลน์</span>
+          </div>
+        </a>
+
+        <a href="https://facebook.com" target="_blank" class="block bg-zinc-900 text-white rounded-2xl p-5 border border-zinc-800 hover:border-blue-500 transition">
+          <div class="flex items-start justify-between">
+            <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-xl font-bold">f</div>
+            <span class="text-zinc-400">↗</span>
+          </div>
+          <h2 class="font-bold text-lg mt-3">Facebook</h2>
+          <p class="text-xs text-zinc-400">เพจทางการของร้าน แจ้งปัญหาสั่งซื้อ</p>
+          <div class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs">
+            <span class="text-zinc-300">fb.com/gamezshop</span>
+            <span class="text-emerald-400">● ตอบไว</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-6 text-center text-xs text-gray-500 dark:text-zinc-400 space-y-2">
+    <p>© 2026 GAMEZ SHOP All rights reserved</p>
+    <div class="flex justify-center gap-4">
+      <button onclick="switchPage('home')" class="hover:text-brand-500">หน้าหลัก</button>
+      <button onclick="switchPage('categories')" class="hover:text-brand-500">รายการสินค้า</button>
+      <button onclick="switchPage('contact')" class="hover:text-brand-500">ติดต่อเรา</button>
+    </div>
+  </footer>
+
+  <!-- Side Drawer Menu -->
+  <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"></div>
+  <aside id="drawer" class="fixed top-0 right-0 z-50 h-full w-72 bg-white dark:bg-zinc-900 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="h-14 px-4 flex items-center justify-between border-b border-gray-200 dark:border-zinc-800">
+      <span class="font-bold">GAMEZ <span class="text-brand-500">SHOP</span></span>
+      <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800">✕</button>
+    </div>
+    <div class="p-4 space-y-1 flex-1 overflow-y-auto text-sm">
+      <button onclick="switchPage('home'); toggleDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50 dark:hover:bg-zinc-800 flex items-center gap-3">🏠 หน้าหลัก</button>
+      <button onclick="switchPage('categories'); toggleDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50 dark:hover:bg-zinc-800 flex items-center gap-3">🛍️ รายการสินค้า</button>
+      <button onclick="switchPage('topup'); toggleDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50 dark:hover:bg-zinc-800 flex items-center gap-3">💳 เติมเงิน</button>
+      <button onclick="switchPage('contact'); toggleDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50 dark:hover:bg-zinc-800 flex items-center gap-3">🎧 ติดต่อเรา</button>
+      <hr class="my-3 border-gray-200 dark:border-zinc-800">
+      <div class="px-3 py-2 flex items-center justify-between">
+        <span class="flex items-center gap-3">🌙 โหมดมืด</span>
+        <button id="darkToggleBtn" onclick="toggleDarkMode()" class="w-11 h-6 bg-gray-300 dark:bg-brand-500 rounded-full p-0.5 transition">
+          <div id="darkToggleKnob" class="w-5 h-5 bg-white rounded-full shadow transform transition dark:translate-x-5"></div>
+        </button>
+      </div>
+    </div>
+    <div class="p-4 border-t border-gray-200 dark:border-zinc-800 space-y-2" id="drawerAuthArea">
+      <button onclick="toggleDrawer(false); openAuthModal('login')" class="w-full py-2.5 rounded-xl border border-gray-300 dark:border-zinc-700 font-medium text-sm">เข้าสู่ระบบ</button>
+      <button onclick="toggleDrawer(false); openAuthModal('register')" class="w-full py-2.5 rounded-xl bg-brand-500 text-white font-semibold text-sm hover:bg-brand-600">สมัครสมาชิก</button>
+    </div>
+  </aside>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-zinc-900 w-full max-w-sm rounded-3xl p-6 relative shadow-2xl border border-gray-200 dark:border-zinc-800">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 dark:bg-zinc-800 flex items-center justify-center">✕</button>
+      <div class="text-center space-y-1 mb-5">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-500 text-white flex items-center justify-center text-2xl font-bold shadow">G</div>
+        <h2 id="authTitle" class="text-xl font-bold pt-1">ยินดีต้อนรับกลับมา</h2>
+        <p class="text-xs text-gray-500">ลงชื่อเข้าใช้ GAMEZ SHOP</p>
+      </div>
+
+      <div class="grid grid-cols-2 border-b border-gray-200 dark:border-zinc-800 mb-4 text-sm font-medium">
+        <button id="tabLogin" onclick="switchAuthTab('login')" class="pb-2 border-b-2 border-brand-500 text-brand-500">เข้าสู่ระบบ</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" class="pb-2 border-b-2 border-transparent text-gray-500">สมัครสมาชิก</button>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+        <input id="authUser" type="text" required minlength="3" placeholder="ชื่อผู้ใช้ (อย่างน้อย 3 ตัว)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <input id="authPass" type="password" required minlength="4" placeholder="รหัสผ่าน"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        <div id="registerFields" class="hidden space-y-3">
+          <input id="authPin" type="text" maxlength="6" placeholder="รหัส PIN 6 หลัก (กู้คืนรหัสผ่าน)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <button type="submit" id="authSubmitBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-orange-400 text-white font-semibold text-sm shadow hover:opacity-95 transition">
+          เข้าสู่ระบบ →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Result / Notification Modal -->
+  <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-zinc-900 w-full max-w-sm rounded-3xl p-6 text-center space-y-4 shadow-2xl border border-gray-200 dark:border-zinc-800">
+      <div id="resultIcon" class="text-4xl">🎉</div>
+      <h3 id="resultTitle" class="text-lg font-bold">สำเร็จ!</h3>
+      <div id="resultBody" class="text-sm text-gray-600 dark:text-zinc-300 bg-gray-100 dark:bg-zinc-800 p-3 rounded-xl font-mono break-all"></div>
+      <button onclick="document.getElementById('resultModal').classList.add('hidden')" class="w-full py-2.5 rounded-xl bg-brand-500 text-white font-semibold text-sm">ตกลง</button>
+    </div>
+  </div>
+
+  <!-- Floating Chat Button -->
+  <button onclick="switchPage('contact')" class="fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-brand-500 hover:bg-brand-600 text-white shadow-lg flex items-center justify-center text-2xl transition">
+    💬
+    <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-white text-brand-500 text-xs font-bold flex items-center justify-center border border-brand-500">1</span>
+  </button>
+
+  <script>
+    // ---------- Data & State ----------
+    const defaultProducts = [
+      { id: 1, name: 'ไอดีเกม ฟีฟาย (สกินครบ)', category: 'id', price: 199, stock: 3, icon: '🔥' },
+      { id: 2, name: 'ไอดี RoV แรงค์คอน', category: 'id', price: 299, stock: 2, icon: '⚔️' },
+      { id: 3, name: 'สุ่มไอดี Roblox ไก่ตัน', category: 'random', price: 49, stock: 12, icon: '🎲' },
+      { id: 4, name: 'สุ่มไอดี ฟีฟาย ลุ้นแรร์', category: 'random', price: 29, stock: 20, icon: '🎁' },
+      { id: 5, name: 'ไอดี Valorant พร้อมแรงค์', category: 'id', price: 159, stock: 0, icon: '🎯' },
+      { id: 6, name: 'โค้ดเติมเงิน Steam (จำลอง)', category: 'general', price: 100, stock: 5, icon: '🎮' },
+    ];
+
+    let state = JSON.parse(localStorage.getItem('gamez_state')) || {
+      users: {},
+      currentUser: null,
+      products: defaultProducts,
+      soldCount: 2,
+      recentOrders: [
+        { name: 'ไอดีเกม ฟีฟาย', buyer: 'adm***', time: '1 เดือนที่แล้ว' },
+        { name: 'สุ่มไอดี Roblox', buyer: 'bea***', time: 'เมื่อสักครู่' },
+      ],
+      dark: false
+    };
+
+    let currentCat = 'all';
+    let authMode = 'login';
+
+    function saveState() {
+      localStorage.setItem('gamez_state', JSON.stringify(state));
+    }
+
+    // ---------- Theme ----------
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.dark);
+    }
+    function toggleDarkMode() {
+      state.dark = !state.dark;
+      applyTheme();
+      saveState();
+    }
+
+    // ---------- Navigation ----------
+    function switchPage(page) {
+      ['home', 'categories', 'topup', 'contact'].forEach(p => {
+        document.getElementById('page-' + p).classList.toggle('hidden', p !== page);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (page === 'categories') renderProducts();
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
+      document.getElementById('drawer').classList.toggle('translate-x-full', !open);
+    }
+
+    function filterCategory(cat) {
+      switchPage('categories');
+      setCatFilter(cat);
+    }
+
+    function setCatFilter(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-brand-500 text-white whitespace-nowrap'
+          : 'cat-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 whitespace-nowrap';
+      });
+      renderProducts();
+    }
+
+    // ---------- Auth ----------
+    function openAuthModal(mode = 'login') {
+      document.getElementById('authModal').classList.remove('hidden');
+      switchAuthTab(mode);
+    }
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const isLogin = mode === 'login';
+      document.getElementById('authTitle').textContent = isLogin ? 'ยินดีต้อนรับกลับมา' : 'สร้างบัญชีใหม่';
+      document.getElementById('authSubmitBtn').textContent = isLogin ? 'เข้าสู่ระบบ →' : 'สมัครสมาชิก (รับฟรี 50 เครดิต) →';
+      document.getElementById('registerFields').classList.toggle('hidden', isLogin);
+      document.getElementById('tabLogin').className = isLogin ? 'pb-2 border-b-2 border-brand-500 text-brand-500' : 'pb-2 border-b-2 border-transparent text-gray-500';
+      document.getElementById('tabRegister').className = !isLogin ? 'pb-2 border-b-2 border-brand-500 text-brand-500' : 'pb-2 border-b-2 border-transparent text-gray-500';
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const user = document.getElementById('authUser').value.trim();
+      const pass = document.getElementById('authPass').value;
+      if (authMode === 'register') {
+        if (state.users[user]) return showModal('⚠️', 'มีชื่อผู้ใช้นี้แล้ว', 'กรุณาเลือกชื่อผู้ใช้อื่น');
+        state.users[user] = { pass, credit: 50 };
+        state.currentUser = user;
+        saveState();
+        closeAuthModal();
+        renderAll();
+        showModal('🎉', 'สมัครสมาชิกสำเร็จ!', `ยินดีต้อนรับ ${user} คุณได้รับโบนัสทดลอง 50 เครดิต`);
+      } else {
+        const found = state.users[user];
+        if (!found || found.pass !== pass) return showModal('❌', 'เข้าสู่ระบบไม่สำเร็จ', 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+        state.currentUser = user;
+        saveState();
+        closeAuthModal();
+        renderAll();
+      }
+    }
+
+    function logout() {
+      state.currentUser = null;
+      saveState();
+      toggleDrawer(false);
+      renderAll();
+    }
+
+    // ---------- Top-up & Purchase ----------
+    function simulateTopup(method) {
+      if (!state.currentUser) return openAuthModal('login');
+      const amt = method === 'PromptPay' ? Math.max(20, parseInt(document.getElementById('qrAmount').value || 0)) : 50;
+      state.users[state.currentUser].credit += amt;
+      saveState();
+      renderAll();
+      showModal('✅', `เติมเงินผ่าน ${method} สำเร็จ`, `ได้รับ +${amt} เครดิต (ยอดคงเหลือ ฿${state.users[state.currentUser].credit})`);
+    }
+
+    function buyProduct(id) {
+      if (!state.currentUser) return openAuthModal('login');
+      const p = state.products.find(x => x.id === id);
+      if (!p || p.stock <= 0) return showModal('⚠️', 'สินค้าหมด', 'กรุณารออัปเดตสต๊อกใหม่');
+      const user = state.users[state.currentUser];
+      if (user.credit < p.price) return showModal('💳', 'เครดิตไม่เพียงพอ', `ราคา ฿${p.price} แต่คุณมี ฿${user.credit} กรุณาเติมเงินก่อน`);
+
+      user.credit -= p.price;
+      p.stock -= 1;
+      state.soldCount += 1;
+      state.recentOrders.unshift({
+        name: p.name,
+        buyer: state.currentUser.slice(0, 3) + '***',
+        time: 'เมื่อสักครู่'
+      });
+      if (state.recentOrders.length > 8) state.recentOrders.pop();
+      saveState();
+      renderAll();
+
+      const fakeCode = `ID: GZ-${Math.floor(10000+Math.random()*90000)} | PASS: ${Math.random().toString(36).slice(-8).toUpperCase()}`;
+      showModal('🎉', `สั่งซื้อสำเร็จ: ${p.name}`, fakeCode);
+    }
+
+    function showModal(icon, title, body) {
+      document.getElementById('resultIcon').textContent = icon;
+      document.getElementById('resultTitle').textContent = title;
+      document.getElementById('resultBody').textContent = body;
+      document.getElementById('resultModal').classList.remove('hidden');
+    }
+
+    // ---------- Renderers ----------
+    function renderAll() {
+      const u = state.currentUser ? state.users[state.currentUser] : null;
+      document.getElementById('loginBtn').classList.toggle('hidden', !!u);
+      document.getElementById('userBadge').classList.toggle('hidden', !u);
+      document.getElementById('userBadge').classList.toggle('flex', !!u);
+      if (u) {
+        document.getElementById('navUsername').textContent = state.currentUser;
+        document.getElementById('navCredit').textContent = '฿' + u.credit;
+        document.getElementById('topupCredit').textContent = u.credit;
+        document.getElementById('drawerAuthArea').innerHTML = `
+          <div class="text-xs text-gray-500 px-1">เข้าสู่ระบบในชื่อ <b>${state.currentUser}</b></div>
+          <button onclick="logout()" class="w-full py-2.5 rounded-xl bg-red-500/10 text-red-600 font-semibold text-sm">ออกจากระบบ</button>
+        `;
+      } else {
+        document.getElementById('topupCredit').textContent = '0';
+        document.getElementById('drawerAuthArea').innerHTML = `
+          <button onclick="toggleDrawer(false); openAuthModal('login')" class="w-full py-2.5 rounded-xl border border-gray-300 dark:border-zinc-700 font-medium text-sm">เข้าสู่ระบบ</button>
+          <button onclick="toggleDrawer(false); openAuthModal('register')" class="w-full py-2.5 rounded-xl bg-brand-500 text-white font-semibold text-sm hover:bg-brand-600">สมัครสมาชิก</button>
+        `;
+      }
+
+      document.getElementById('statUsers').textContent = 17 + Object.keys(state.users).length;
+      document.getElementById('statProducts').textContent = state.products.length;
+      document.getElementById('statStock').textContent = state.products.reduce((a, b) => a + b.stock, 0);
+      document.getElementById('statSold').textContent = state.soldCount;
+
+      document.getElementById('recentOrdersList').innerHTML = state.recentOrders.map(o => `
+        <div class="min-w-[200px] bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-brand-50 dark:bg-zinc-800 flex items-center justify-center text-lg">🎮</div>
+          <div class="min-w-0">
+            <div class="font-semibold text-xs truncate">${o.name}</div>
+            <div class="text-[11px] text-gray-500">👤 ${o.buyer} • ${o.time}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('homeCategoriesList').innerHTML = [
+        { key: 'id', title: 'สินค้าไอดีเกม', desc: 'ไอดีเกมต่างๆ ฟีฟาย อาโอวี วาโลแรนต์', icon: '⚔️' },
+        { key: 'random', title: 'สุ่มไอดีเกม', desc: 'กล่องสุ่มราคาประหยัด ลุ้นไอดีแรร์', icon: '🎲' },
+        { key: 'general', title: 'สินค้าทั่วไป', desc: 'บัตรเติมเงินและโค้ดเกมต่างๆ', icon: '🎁' },
+      ].map(c => `
+        <button onclick="filterCategory('${c.key}')" class="w-full text-left bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-2xl p-4 flex items-center gap-4 hover:border-brand-500 transition shadow-sm">
+          <div class="w-16 h-12 rounded-xl bg-gradient-to-br from-orange-400 to-brand-600 text-white flex items-center justify-center text-2xl shrink-0">${c.icon}</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-sm">${c.title}</div>
+            <div class="text-xs text-gray-500 dark:text-zinc-400 truncate">${c.desc}</div>
+          </div>
+          <span class="text-gray-400">›</span>
+        </button>
+      `).join('');
+
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+      const filtered = state.products.filter(p =>
+        (currentCat === 'all' || p.category === currentCat) &&
+        p.name.toLowerCase().includes(q)
+      );
+
+      document.getElementById('productGrid').innerHTML = filtered.map(p => {
+        const out = p.stock <= 0;
+        const btnLabel = !state.currentUser ? '🔒 กรุณาล็อกอิน' : (out ? 'สินค้าหมด' : 'สั่งซื้อทันที');
+        return `
+          <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-2xl overflow-hidden flex flex-col shadow-sm">
+            <div class="h-28 flex items-center justify-center text-4xl ${out ? 'bg-zinc-900 text-white' : 'bg-gradient-to-br from-orange-100 to-amber-50 dark:from-zinc-800 dark:to-zinc-800'}">
+              ${out ? '<span class="text-xs font-medium text-zinc-400">⛔ สินค้าหมด</span>' : p.icon}
+            </div>
+            <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <div class="font-semibold text-sm line-clamp-1">${p.name}</div>
+                <div class="text-brand-500 font-bold text-base">฿${p.price}</div>
+                <div class="text-[11px] ${out ? 'text-red-500' : 'text-emerald-600'}">● ${out ? 'สินค้าหมด' : 'พร้อมส่ง'} • คลัง ${p.stock}</div>
+              </div>
+              <button onclick="buyProduct(${p.id})" ${out && state.currentUser ? 'disabled' : ''}
+                class="w-full py-2 rounded-xl text-xs font-semibold text-white transition ${out ? 'bg-gray-400' : 'bg-gradient-to-r from-brand-500 to-orange-400 hover:opacity-90'}">
+                ${btnLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Init
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
